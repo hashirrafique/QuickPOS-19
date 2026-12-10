@@ -40,16 +40,37 @@ final class ContactForm
 
         $errors = [];
 
+        $nameLength = mb_strlen($data['name']);
         if ($data['name'] === '') {
             $errors['name'] = 'Please enter your name.';
+        } elseif ($nameLength < self::NAME_MIN) {
+            $errors['name'] = 'Your name should be at least ' . self::NAME_MIN . ' characters long.';
+        } elseif ($nameLength > self::NAME_MAX) {
+            $errors['name'] = 'Your name can be at most ' . self::NAME_MAX . ' characters long.';
+        } elseif (preg_match("/^\p{L}[\p{L}\p{M} .'\-]*$/u", $data['name']) !== 1) {
+            $errors['name'] = 'Name can only contain letters, spaces, apostrophes, periods and hyphens.';
         }
 
         if ($data['email'] === '') {
             $errors['email'] = 'Please enter your email address.';
+        } elseif (
+            strlen($data['email']) > self::EMAIL_MAX
+            || filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false
+        ) {
+            $errors['email'] = 'Please enter a valid email address, e.g. name@example.com.';
         }
 
+        $messageLength = mb_strlen($data['message']);
         if ($data['message'] === '') {
             $errors['message'] = 'Please enter a message.';
+        } elseif ($messageLength < self::MESSAGE_MIN) {
+            $errors['message'] = 'Your message should be at least ' . self::MESSAGE_MIN . ' characters long.';
+        } elseif ($messageLength > self::MESSAGE_MAX) {
+            $errors['message'] = 'Your message can be at most ' . self::MESSAGE_MAX . ' characters long.';
+        }
+
+        if ($data['plan'] !== '' && !array_key_exists($data['plan'], self::PLANS)) {
+            $errors['plan'] = 'Please choose one of the listed plans.';
         }
 
         return ['data' => $data, 'errors' => $errors];
