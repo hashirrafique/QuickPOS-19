@@ -1,1 +1,70 @@
-/* Features section (QP-15): styles are added in the pull request for this section. */
+/* Features section */
+
+.features {
+  background: var(--card);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  position: relative;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(14, 159, 110, 0.35);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+}
+
+.feature-card:nth-child(2) .feature-icon {
+  background: #eaf0ff;
+  color: #3557c9;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+  background: var(--accent-soft);
+  color: #a86a00;
+}
+
+.feature-card:nth-child(4) .feature-icon {
+  background: #f3ebff;
+  color: #6b3fc4;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
