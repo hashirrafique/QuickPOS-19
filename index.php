@@ -9,7 +9,7 @@ $base = '';
 $pageTitle = 'QuickPOS | Point of sale for shops that move fast';
 $pageDescription = 'QuickPOS is a fast, offline-ready point of sale for retailers, cafés and pharmacies: checkout, inventory, analytics and loyalty in one place.';
 $styles = ['base', 'header', 'hero', 'features', 'pricing', 'contact', 'footer'];
-$scripts = ['nav', 'plan-select'];
+$scripts = ['nav', 'plan-select', 'contact-form'];
 ?>
 <!doctype html>
 <html lang="en">
