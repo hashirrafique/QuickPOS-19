@@ -44,3 +44,9 @@ jobs:
           done < <(find . -type f -name "*.php" -not -path "./vendor/*" -print0 | sort -z)
           echo "Checked $count PHP files."
           exit $status
+
+      - name: Contact form unit tests
+        run: php tests/run-tests.php
+
+      - name: HTTP smoke test (built-in PHP server)
+        run: bash tests/http-smoke.sh
