@@ -1,0 +1,46 @@
+name: CI
+
+# Runs on every push to a feature/bugfix branch (and main), and on every
+# pull request that targets main.
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "bugfix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-checks:
+    name: PHP lint and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: PHP version
+        run: php -v
+
+      - name: PHP syntax check (php -l on every .php file)
+        run: |
+          status=0
+          count=0
+          while IFS= read -r -d '' file; do
+            count=$((count + 1))
+            php -l "$file" || status=1
+          done < <(find . -type f -name "*.php" -not -path "./vendor/*" -print0 | sort -z)
+          echo "Checked $count PHP files."
+          exit $status
