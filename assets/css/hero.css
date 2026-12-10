@@ -85,7 +85,8 @@
 .hero-visual {
   position: relative;
   min-width: 0;
-  padding: 24px 0 32px;
+  /* Room above the device so the sales card sits over the top bar only. */
+  padding: 76px 0 32px;
 }
 
 .device {
